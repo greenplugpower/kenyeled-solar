@@ -43,39 +43,42 @@
 }
 
 :root {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-600);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
+  /* Kenyeled Solar - Modern Minimalist with Sustainability Focus */
+  /* Primary: Forest Green (#1B5E20) - Growth & Renewable Energy */
+  /* Secondary: Solar Gold (#FFA500) - Energy & Warmth */
+  --primary: #1B5E20;
+  --primary-foreground: #F8F9FA;
+  --sidebar-primary: #1B5E20;
+  --sidebar-primary-foreground: #F8F9FA;
+  --chart-1: #FFA500;
+  --chart-2: #1B5E20;
+  --chart-3: #2D7A3A;
+  --chart-4: #1B5E20;
+  --chart-5: #0D3B1A;
   --radius: 0.65rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.235 0.015 65);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.235 0.015 65);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.235 0.015 65);
-  --secondary: oklch(0.98 0.001 286.375);
-  --secondary-foreground: oklch(0.4 0.015 65);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.141 0.005 285.823);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.623 0.214 259.815);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.235 0.015 65);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.623 0.214 259.815);
+  --background: #FFFFFF;
+  --foreground: #2C3E50;
+  --card: #F8F9FA;
+  --card-foreground: #2C3E50;
+  --popover: #FFFFFF;
+  --popover-foreground: #2C3E50;
+  --secondary: #FFA500;
+  --secondary-foreground: #FFFFFF;
+  --muted: #E8EAE6;
+  --muted-foreground: #666666;
+  --accent: #FFA500;
+  --accent-foreground: #1B5E20;
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+  --border: #E0E4E8;
+  --input: #F0F2F5;
+  --ring: #1B5E20;
+  --sidebar: #F8F9FA;
+  --sidebar-foreground: #2C3E50;
+  --sidebar-accent: #FFA500;
+  --sidebar-accent-foreground: #1B5E20;
+  --sidebar-border: #E0E4E8;
+  --sidebar-ring: #1B5E20;
 }
 
 .dark {
@@ -117,8 +120,25 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+  }
+  h1 {
+    @apply text-4xl md:text-5xl font-bold;
+  }
+  h2 {
+    @apply text-3xl md:text-4xl font-bold;
+  }
+  h3 {
+    @apply text-2xl md:text-3xl font-bold;
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
@@ -130,6 +150,9 @@
   input[type="checkbox"]:not(:disabled),
   input[type="radio"]:not(:disabled) {
     @apply cursor-pointer;
+  }
+  button, a, input, select, textarea {
+    transition: all 0.3s ease-in-out;
   }
 }
 
@@ -173,5 +196,41 @@
       padding-right: 2rem;
       max-width: 1280px; /* Standard content width */
     }
+  }
+
+  /* Solar company specific utilities */
+  .gradient-solar {
+    background: linear-gradient(135deg, #1B5E20 0%, #2D7A3A 100%);
+  }
+  
+  .gradient-gold {
+    background: linear-gradient(135deg, #FFA500 0%, #FFB84D 100%);
+  }
+  
+  .solar-shadow {
+    box-shadow: 0 10px 30px rgba(27, 94, 32, 0.15);
+  }
+  
+  .solar-shadow-lg {
+    box-shadow: 0 20px 50px rgba(27, 94, 32, 0.2);
+  }
+  
+  /* Subtle sun ray pattern background */
+  .sun-rays {
+    background-image: 
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(255, 165, 0, 0.03) 2px,
+        rgba(255, 165, 0, 0.03) 4px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 2px,
+        rgba(27, 94, 32, 0.02) 2px,
+        rgba(27, 94, 32, 0.02) 4px
+      );
   }
 }
