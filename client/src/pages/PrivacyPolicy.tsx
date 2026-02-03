@@ -75,7 +75,7 @@ export default function PrivacyPolicy() {
               <strong>Message Frequency:</strong> Message frequency varies. Standard message and data rates may apply. You can opt-out of SMS communications at any time by replying "STOP" to any message or contacting us directly.
             </p>
             <p>
-              <strong>Opt-Out:</strong> To opt-out of SMS communications, reply "STOP" to any text message from us, or contact us at info@kenyeledsolar.com or call us with your request.
+              <strong>Opt-Out:</strong> To opt-out of SMS communications, reply "STOP" to any text message from us, or contact us at support@kenyeled.com or call us with your request.
             </p>
           </section>
 
@@ -135,8 +135,8 @@ export default function PrivacyPolicy() {
               <p>Las Vegas, Nevada 89135</p>
               <p className="mt-2">
                 Email:{" "}
-                <a href="mailto:info@kenyeledsolar.com" className="text-primary hover:underline">
-                  info@kenyeledsolar.com
+                <a href="mailto:support@kenyeled.com" className="text-primary hover:underline">
+                  support@kenyeled.com
                 </a>
               </p>
             </div>

@@ -238,16 +238,16 @@ export default function Home() {
                 <div>
                   <h3 className="font-bold text-primary mb-2">Phone</h3>
                   <p className="text-foreground/70">
-                    <a href="tel:+1" className="hover:text-primary">
-                      Contact us for phone number
+                    <a href="tel:+1-702-497-2626" className="hover:text-primary">
+                      (702) 497-2626
                     </a>
                   </p>
                 </div>
                 <div>
                   <h3 className="font-bold text-primary mb-2">Email</h3>
                   <p className="text-foreground/70">
-                    <a href="mailto:info@kenyeledsolar.com" className="hover:text-primary">
-                      info@kenyeledsolar.com
+                    <a href="mailto:support@kenyeled.com" className="hover:text-primary">
+                      support@kenyeled.com
                     </a>
                   </p>
                 </div>
@@ -397,8 +397,8 @@ export default function Home() {
                 Las Vegas, Nevada 89135
               </p>
               <p className="text-white/80">
-                <a href="mailto:info@kenyeledsolar.com" className="hover:text-white">
-                  info@kenyeledsolar.com
+                <a href="mailto:support@kenyeled.com" className="hover:text-white">
+                  support@kenyeled.com
                 </a>
               </p>
             </div>

@@ -147,8 +147,8 @@ export default function TermsOfService() {
               <p>Las Vegas, Nevada 89135</p>
               <p className="mt-2">
                 Email:{" "}
-                <a href="mailto:info@kenyeledsolar.com" className="text-primary hover:underline">
-                  info@kenyeledsolar.com
+                <a href="mailto:support@kenyeled.com" className="text-primary hover:underline">
+                  support@kenyeled.com
                 </a>
               </p>
             </div>
