@@ -15,7 +15,7 @@ export default function PrivacyPolicy() {
         <div className="container flex items-center justify-between py-4">
           <Link href="/" className="flex items-center gap-2 hover:opacity-80">
             <ArrowLeft className="w-5 h-5 text-primary" />
-            <span className="text-xl font-bold text-primary">Kenyeled Solar</span>
+            <span className="text-xl font-bold text-primary">Kenyeled</span>
           </Link>
         </div>
       </nav>
@@ -69,7 +69,7 @@ export default function PrivacyPolicy() {
               <li>Marketing communications about our services (with your consent)</li>
             </ul>
             <p className="mt-4">
-              <strong>No Data Sharing for Marketing:</strong> We do NOT share your mobile phone number or SMS data with third parties for marketing purposes. Your phone number is used exclusively for communications related to your solar inquiry and service with Kenyeled Solar.
+              <strong>No Data Sharing for Marketing:</strong> We do NOT share your mobile phone number or SMS data with third parties for marketing purposes. Your phone number is used exclusively for communications related to your inquiry and service with Kenyeled.
             </p>
             <p>
               <strong>Message Frequency:</strong> Message frequency varies. Standard message and data rates may apply. You can opt-out of SMS communications at any time by replying "STOP" to any message or contacting us directly.
@@ -86,8 +86,8 @@ export default function PrivacyPolicy() {
             <p>We use the information we collect to:</p>
             <ul className="list-disc list-inside space-y-2 ml-4">
               <li>Respond to your inquiries and provide customer service</li>
-              <li>Send you SMS communications about your solar consultation and services</li>
-              <li>Process and fulfill your requests for solar consultations and quotes</li>
+              <li>Send you SMS communications about your consultation and services</li>
+              <li>Process and fulfill your requests for consultations and quotes</li>
               <li>Improve our website and services</li>
               <li>Comply with legal obligations and regulations</li>
               <li>Send marketing communications (only with your explicit consent)</li>

@@ -15,7 +15,7 @@ export default function TermsOfService() {
         <div className="container flex items-center justify-between py-4">
           <Link href="/" className="flex items-center gap-2 hover:opacity-80">
             <ArrowLeft className="w-5 h-5 text-primary" />
-            <span className="text-xl font-bold text-primary">Kenyeled Solar</span>
+            <span className="text-xl font-bold text-primary">Kenyeled</span>
           </Link>
         </div>
       </nav>
@@ -58,23 +58,23 @@ export default function TermsOfService() {
               3. SMS Terms & Conditions
             </h2>
             <p>
-              <strong>Consent to SMS Communications:</strong> By providing your phone number through our website contact forms or inquiry processes, you expressly consent to receive SMS (text message) communications from Kenyeled Solar.
+              <strong>Consent to SMS Communications:</strong> By providing your phone number through our website contact forms or inquiry processes, you expressly consent to receive SMS (text message) communications from Kenyeled.
             </p>
             <ul className="list-disc list-inside space-y-2 ml-4 mt-4">
               <li>
-                <strong>Permitted Uses:</strong> SMS communications are limited to solar consultation inquiries, appointment confirmations, project updates, service notifications, and related business communications.
+                <strong>Permitted Uses:</strong> SMS communications are limited to consultation inquiries, appointment confirmations, project updates, service notifications, and related business communications.
               </li>
               <li>
-                <strong>Message Frequency:</strong> Message frequency will vary based on your inquiry and service needs. You will not receive more than necessary communications related to your solar project.
+                <strong>Message Frequency:</strong> Message frequency will vary based on your inquiry and service needs. You will not receive more than necessary communications related to your project.
               </li>
               <li>
-                <strong>Standard Rates Apply:</strong> Message and data rates may apply according to your mobile carrier's plan. Kenyeled Solar is not responsible for any charges imposed by your carrier.
+                <strong>Standard Rates Apply:</strong> Message and data rates may apply according to your mobile carrier's plan. Kenyeled is not responsible for any charges imposed by your carrier.
               </li>
               <li>
                 <strong>No Third-Party Sharing:</strong> Your phone number will not be shared with third parties for marketing or any other purpose without your explicit consent.
               </li>
               <li>
-                <strong>Opt-Out Instructions:</strong> To opt-out of SMS communications, reply "STOP" to any text message from Kenyeled Solar, or contact us at info@kenyeledsolar.com or call our office.
+                <strong>Opt-Out Instructions:</strong> To opt-out of SMS communications, reply "STOP" to any text message from Kenyeled, or contact us at support@kenyeled.com or call our office.
               </li>
             </ul>
           </section>

@@ -7,7 +7,7 @@ import { useState } from "react";
 import { Link } from "wouter";
 
 /**
- * Kenyeled Solar - Home Page
+ * Kenyeled - Home Page
  * Design: Modern Minimalist with Sustainability Focus
  * Color Palette: Forest Green (#1B5E20) + Solar Gold (#FFA500)
  * Typography: Poppins (headings) + Inter (body)
@@ -77,7 +77,7 @@ export default function Home() {
                 Harness the Power of the Sun
               </h1>
               <p className="text-xl text-foreground/80 mb-8 leading-relaxed">
-                Kenyeled Solar provides expert solar energy solutions for residential and commercial properties. Save money, reduce your carbon footprint, and enjoy clean energy for decades.
+                Kenyeled provides expert solar energy solutions for residential and commercial properties. Save money, reduce your carbon footprint, and enjoy clean energy for decades.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button
@@ -340,10 +340,10 @@ export default function Home() {
             <div>
               <div className="flex items-center gap-2 mb-4">
                 <Sun className="w-6 h-6" />
-                <span className="text-xl font-bold">Kenyeled Solar</span>
+                <span className="text-xl font-bold">Kenyeled</span>
               </div>
               <p className="text-white/80">
-                Professional solar energy solutions for a sustainable future.
+                Expert solar energy solutions for a sustainable future.
               </p>
             </div>
 
@@ -406,7 +406,7 @@ export default function Home() {
 
           <div className="border-t border-white/20 pt-8 text-center text-white/70">
             <p>
-              &copy; 2026 Kenyeled Solar. All rights reserved. | Ken-Yeled LLC
+              &copy; 2026 Kenyeled. All rights reserved. | Ken-Yeled LLC
             </p>
           </div>
         </div>
