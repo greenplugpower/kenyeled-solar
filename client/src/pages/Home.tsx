@@ -163,7 +163,7 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="text-4xl md:text-5xl font-bold text-primary mb-8">
-                Why Choose Kenyeled Solar?
+                Why Choose Kenyeled?
               </h2>
               <div className="space-y-6">
                 {[
