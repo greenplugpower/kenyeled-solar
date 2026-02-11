@@ -1,6 +1,9 @@
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Link } from "wouter";
 import { ArrowLeft } from "lucide-react";
+import { useState } from "react";
 
 /**
  * Privacy Policy Page
@@ -8,6 +11,34 @@ import { ArrowLeft } from "lucide-react";
  */
 
 export default function PrivacyPolicy() {
+  const [smsForm, setSmsForm] = useState({
+    firstName: "",
+    lastName: "",
+    phone: "",
+    consent: false,
+  });
+
+  const handleSmsChange = (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const { name, value, type, checked } = e.target;
+    setSmsForm((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }));
+  };
+
+  const handleSmsSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!smsForm.consent) {
+      alert("Please agree to receive SMS messages.");
+      return;
+    }
+    console.log("SMS opt-in submitted:", smsForm);
+    alert("Thank you for subscribing! You will receive updates via SMS.");
+    setSmsForm({ firstName: "", lastName: "", phone: "", consent: false });
+  };
+
   return (
     <div className="min-h-screen bg-white">
       {/* Navigation */}
@@ -33,7 +64,7 @@ export default function PrivacyPolicy() {
               1. Introduction
             </h2>
             <p>
-              Kenyeled Solar ("we," "us," "our," or "Company") respects your privacy and is committed to protecting your personal information. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website and interact with our services.
+              Kenyeled ("we," "us," "our," or "Company") respects your privacy and is committed to protecting your personal information. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website and interact with our services.
             </p>
           </section>
 
@@ -150,6 +181,81 @@ export default function PrivacyPolicy() {
               We may update this Privacy Policy from time to time to reflect changes in our practices or for other operational, legal, or regulatory reasons. We will notify you of any material changes by updating the "Last Updated" date at the top of this page.
             </p>
           </section>
+        </div>
+
+        {/* SMS Opt-In Form */}
+        <div className="mt-16 pt-12 border-t border-border">
+          <h2 className="text-3xl font-bold text-primary mb-6">Subscribe to SMS Updates</h2>
+          <p className="text-foreground/80 mb-6">
+            Get exclusive updates and offers delivered directly to your phone.
+          </p>
+          
+          <form onSubmit={handleSmsSubmit} className="bg-card p-8 rounded-lg border border-border max-w-md">
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-2">
+                  First Name *
+                </label>
+                <Input
+                  type="text"
+                  name="firstName"
+                  value={smsForm.firstName}
+                  onChange={handleSmsChange}
+                  placeholder="First name"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-2">
+                  Last Name *
+                </label>
+                <Input
+                  type="text"
+                  name="lastName"
+                  value={smsForm.lastName}
+                  onChange={handleSmsChange}
+                  placeholder="Last name"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-2">
+                  Phone Number *
+                </label>
+                <Input
+                  type="tel"
+                  name="phone"
+                  value={smsForm.phone}
+                  onChange={handleSmsChange}
+                  placeholder="(702) 000-0000"
+                  required
+                />
+              </div>
+
+              <div className="flex items-start gap-3 py-4">
+                <Checkbox
+                  id="sms-consent"
+                  name="consent"
+                  checked={smsForm.consent}
+                  onCheckedChange={(checked) =>
+                    setSmsForm((prev) => ({ ...prev, consent: checked as boolean }))
+                  }
+                />
+                <label htmlFor="sms-consent" className="text-sm text-foreground/80 cursor-pointer">
+                  I agree to receive recurring SMS messages from Kenyeled. Message frequency varies. Message and data rates may apply. Reply STOP to opt-out or HELP for help. See our Terms of Service and Privacy Policy.
+                </label>
+              </div>
+
+              <Button
+                type="submit"
+                className="w-full bg-primary hover:bg-primary/90 text-white font-semibold"
+              >
+                Subscribe Now
+              </Button>
+            </div>
+          </form>
         </div>
 
         <div className="mt-12 pt-8 border-t border-border">
