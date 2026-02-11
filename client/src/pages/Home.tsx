@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Sun, Zap, Leaf, DollarSign, CheckCircle2, ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { Link } from "wouter";
@@ -19,21 +20,31 @@ export default function Home() {
     phone: "",
     email: "",
     message: "",
+    privacyConsent: false,
   });
 
   const handleContactChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
-    const { name, value } = e.target;
-    setContactForm((prev) => ({ ...prev, [name]: value }));
+    const { name, value, type } = e.target;
+    if (type === "checkbox") {
+      const checked = (e.target as HTMLInputElement).checked;
+      setContactForm((prev) => ({ ...prev, [name]: checked }));
+    } else {
+      setContactForm((prev) => ({ ...prev, [name]: value }));
+    }
   };
 
   const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!contactForm.privacyConsent) {
+      alert("Please agree to the privacy notice to continue.");
+      return;
+    }
     // Form submission would be handled here
     console.log("Contact form submitted:", contactForm);
     alert("Thank you for your interest! We'll contact you soon.");
-    setContactForm({ name: "", phone: "", email: "", message: "" });
+    setContactForm({ name: "", phone: "", email: "", message: "", privacyConsent: false });
   };
 
   return (
@@ -316,9 +327,19 @@ export default function Home() {
                 </div>
 
                 <div className="bg-blue-50 border border-blue-200 rounded p-4">
-                  <p className="text-sm text-foreground/70">
-                    <strong>Privacy Notice:</strong> By providing your phone number, you consent to receive SMS communications from Kenyeled Solar about your solar inquiry. We respect your privacy and will not share your information.
-                  </p>
+                  <div className="flex items-start gap-3">
+                    <Checkbox
+                      id="privacy-consent"
+                      name="privacyConsent"
+                      checked={contactForm.privacyConsent}
+                      onCheckedChange={(checked) =>
+                        setContactForm((prev) => ({ ...prev, privacyConsent: checked as boolean }))
+                      }
+                    />
+                    <label htmlFor="privacy-consent" className="text-sm text-foreground/70 cursor-pointer">
+                      <strong>Privacy Notice:</strong> By providing your phone number, you consent to receive SMS communications from Kenyeled about your solar inquiry. We respect your privacy and will not share your information.
+                    </label>
+                  </div>
                 </div>
 
                 <Button
