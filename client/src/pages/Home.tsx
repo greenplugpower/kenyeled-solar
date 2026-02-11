@@ -327,7 +327,10 @@ export default function Home() {
                 </div>
 
                 <div className="bg-blue-50 border border-blue-200 rounded p-4">
-                  <div className="flex items-start gap-3">
+                  <p className="text-sm text-foreground/70 mb-3">
+                    <strong>Privacy Notice:</strong> By providing your phone number, you consent to receive SMS communications from Kenyeled about your solar inquiry. We respect your privacy and will not share your information.
+                  </p>
+                  <div className="flex items-center gap-3">
                     <Checkbox
                       id="privacy-consent"
                       name="privacyConsent"
@@ -337,7 +340,7 @@ export default function Home() {
                       }
                     />
                     <label htmlFor="privacy-consent" className="text-sm text-foreground/70 cursor-pointer">
-                      <strong>Privacy Notice:</strong> By providing your phone number, you consent to receive SMS communications from Kenyeled about your solar inquiry. We respect your privacy and will not share your information.
+                      I agree to the Privacy Notice
                     </label>
                   </div>
                 </div>
