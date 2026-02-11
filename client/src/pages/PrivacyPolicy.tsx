@@ -15,7 +15,8 @@ export default function PrivacyPolicy() {
     firstName: "",
     lastName: "",
     phone: "",
-    consent: false,
+    optIn: false,
+    optOut: false,
   });
 
   const handleSmsChange = (
@@ -28,15 +29,35 @@ export default function PrivacyPolicy() {
     }));
   };
 
+  const handleOptInChange = (checked: boolean) => {
+    setSmsForm((prev) => ({
+      ...prev,
+      optIn: checked,
+      optOut: false, // Uncheck opt-out if opting in
+    }));
+  };
+
+  const handleOptOutChange = (checked: boolean) => {
+    setSmsForm((prev) => ({
+      ...prev,
+      optOut: checked,
+      optIn: false, // Uncheck opt-in if opting out
+    }));
+  };
+
   const handleSmsSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!smsForm.consent) {
-      alert("Please agree to receive SMS messages.");
+    if (!smsForm.optIn && !smsForm.optOut) {
+      alert("Please select either Opt-In or Opt-Out.");
       return;
     }
-    console.log("SMS opt-in submitted:", smsForm);
-    alert("Thank you for subscribing! You will receive updates via SMS.");
-    setSmsForm({ firstName: "", lastName: "", phone: "", consent: false });
+    console.log("SMS preference submitted:", smsForm);
+    if (smsForm.optIn) {
+      alert("Thank you for subscribing! You will receive updates via SMS.");
+    } else {
+      alert("You have been unsubscribed from SMS messages.");
+    }
+    setSmsForm({ firstName: "", lastName: "", phone: "", optIn: false, optOut: false });
   };
 
   return (
@@ -234,18 +255,28 @@ export default function PrivacyPolicy() {
                 />
               </div>
 
-              <div className="flex items-start gap-3 py-4">
-                <Checkbox
-                  id="sms-consent"
-                  name="consent"
-                  checked={smsForm.consent}
-                  onCheckedChange={(checked) =>
-                    setSmsForm((prev) => ({ ...prev, consent: checked as boolean }))
-                  }
-                />
-                <label htmlFor="sms-consent" className="text-sm text-foreground/80 cursor-pointer">
-                  I agree to receive recurring SMS messages from Kenyeled. Message frequency varies. Message and data rates may apply. Reply STOP to opt-out or HELP for help. See our Terms of Service and Privacy Policy.
-                </label>
+              <div className="space-y-3 py-4">
+                <div className="flex items-start gap-3">
+                  <Checkbox
+                    id="sms-optin"
+                    checked={smsForm.optIn}
+                    onCheckedChange={handleOptInChange}
+                  />
+                  <label htmlFor="sms-optin" className="text-sm text-foreground/80 cursor-pointer">
+                    ✓ Opt-In: I agree to receive recurring SMS messages from Kenyeled. Message frequency varies. Message and data rates may apply. Reply STOP to opt-out or HELP for help.
+                  </label>
+                </div>
+                
+                <div className="flex items-start gap-3">
+                  <Checkbox
+                    id="sms-optout"
+                    checked={smsForm.optOut}
+                    onCheckedChange={handleOptOutChange}
+                  />
+                  <label htmlFor="sms-optout" className="text-sm text-foreground/80 cursor-pointer">
+                    ✗ Opt-Out: I do NOT want to receive SMS messages from Kenyeled.
+                  </label>
+                </div>
               </div>
 
               <Button
